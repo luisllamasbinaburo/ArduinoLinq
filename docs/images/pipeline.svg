@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<style>
+.tile rect{stroke-width:2}
+.keep rect{fill:#f5f3ff;stroke:#8b5cf6}.keep text{fill:#4c1d95}
+.drop rect{fill:#f5f3ff;stroke:#8b5cf6}.drop text{fill:#4c1d95}
+.dropcolor{animation:dropc 10s linear infinite}
+@keyframes dropc{0%,20%{fill:#f5f3ff;stroke:#8b5cf6}24%,100%{fill:#fee2e2;stroke:#ef4444}}
+@keyframes t0{0%,8%{transform:translate(340px,70px);opacity:1}18%,30%{transform:translate(340px,170px);opacity:1}44%,54%{transform:translate(700px,270px);opacity:1}66%,90%{transform:translate(700px,370px);opacity:1}97%{transform:translate(700px,370px);opacity:0}98%{transform:translate(340px,70px);opacity:0}100%{transform:translate(340px,70px);opacity:1}}
+#t0{animation:t0 10s ease-in-out infinite}
+@keyframes t1{0%,8%{transform:translate(412px,70px);opacity:1}18%,26%{transform:translate(412px,170px);opacity:1}34%,100%{transform:translate(412px,170px);opacity:0}}
+#t1{animation:t1 10s ease-in-out infinite}
+@keyframes t2{0%,8%{transform:translate(484px,70px);opacity:1}18%,30%{transform:translate(484px,170px);opacity:1}44%,54%{transform:translate(556px,270px);opacity:1}66%,90%{transform:translate(556px,370px);opacity:1}97%{transform:translate(556px,370px);opacity:0}98%{transform:translate(484px,70px);opacity:0}100%{transform:translate(484px,70px);opacity:1}}
+#t2{animation:t2 10s ease-in-out infinite}
+@keyframes t3{0%,8%{transform:translate(556px,70px);opacity:1}18%,26%{transform:translate(556px,170px);opacity:1}34%,100%{transform:translate(556px,170px);opacity:0}}
+#t3{animation:t3 10s ease-in-out infinite}
+@keyframes t4{0%,8%{transform:translate(628px,70px);opacity:1}18%,26%{transform:translate(628px,170px);opacity:1}34%,100%{transform:translate(628px,170px);opacity:0}}
+#t4{animation:t4 10s ease-in-out infinite}
+@keyframes t5{0%,8%{transform:translate(700px,70px);opacity:1}18%,30%{transform:translate(700px,170px);opacity:1}44%,54%{transform:translate(340px,270px);opacity:1}66%,90%{transform:translate(340px,370px);opacity:1}97%{transform:translate(340px,370px);opacity:0}98%{transform:translate(700px,70px);opacity:0}100%{transform:translate(700px,70px);opacity:1}}
+#t5{animation:t5 10s ease-in-out infinite}
+@keyframes t6{0%,8%{transform:translate(772px,70px);opacity:1}18%,30%{transform:translate(772px,170px);opacity:1}44%,54%{transform:translate(412px,270px);opacity:1}66%,90%{transform:translate(412px,370px);opacity:1}97%{transform:translate(412px,370px);opacity:0}98%{transform:translate(772px,70px);opacity:0}100%{transform:translate(772px,70px);opacity:1}}
+#t6{animation:t6 10s ease-in-out infinite}
+@keyframes t7{0%,8%{transform:translate(844px,70px);opacity:1}18%,26%{transform:translate(844px,170px);opacity:1}34%,100%{transform:translate(844px,170px);opacity:0}}
+#t7{animation:t7 10s ease-in-out infinite}
+@keyframes t8{0%,8%{transform:translate(916px,70px);opacity:1}18%,30%{transform:translate(916px,170px);opacity:1}44%,54%{transform:translate(484px,270px);opacity:1}66%,90%{transform:translate(484px,370px);opacity:1}97%{transform:translate(484px,370px);opacity:0}98%{transform:translate(916px,70px);opacity:0}100%{transform:translate(916px,70px);opacity:1}}
+#t8{animation:t8 10s ease-in-out infinite}
+@keyframes t9{0%,8%{transform:translate(988px,70px);opacity:1}18%,30%{transform:translate(988px,170px);opacity:1}44%,54%{transform:translate(628px,270px);opacity:1}66%,90%{transform:translate(628px,370px);opacity:1}97%{transform:translate(628px,370px);opacity:0}98%{transform:translate(988px,70px);opacity:0}100%{transform:translate(988px,70px);opacity:1}}
+#t9{animation:t9 10s ease-in-out infinite}
+</style>
+<rect width="1100" height="470" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="40" y="93" font-family="Consolas, 'Courier New', monospace" font-size="19" fill="#2563eb" font-weight="700">from_array(values)</text>
+<text x="40" y="116" font-size="14" fill="#64748b">10 values</text>
+<rect x="340" y="70" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="412" y="70" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="484" y="70" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="556" y="70" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="628" y="70" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="700" y="70" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="772" y="70" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="844" y="70" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="916" y="70" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="988" y="70" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<text x="40" y="193" font-family="Consolas, 'Courier New', monospace" font-size="19" fill="#7c3aed" font-weight="700">&gt;&gt; where(v &gt; 10)</text>
+<text x="40" y="216" font-size="14" fill="#64748b">keeps the items that match</text>
+<rect x="340" y="170" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="412" y="170" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="484" y="170" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="556" y="170" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="628" y="170" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="700" y="170" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="772" y="170" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="844" y="170" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="916" y="170" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="988" y="170" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<text x="40" y="293" font-family="Consolas, 'Courier New', monospace" font-size="19" fill="#7c3aed" font-weight="700">&gt;&gt; orderby_ascending(v)</text>
+<text x="40" y="316" font-size="14" fill="#64748b">sorts by a key</text>
+<rect x="340" y="270" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="412" y="270" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="484" y="270" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="556" y="270" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="628" y="270" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="700" y="270" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<text x="40" y="393" font-family="Consolas, 'Courier New', monospace" font-size="19" fill="#a16207" font-weight="700">&gt;&gt; to_vector()</text>
+<text x="40" y="416" font-size="14" fill="#64748b">materializes the result</text>
+<rect x="340" y="370" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="412" y="370" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="484" y="370" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="556" y="370" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="628" y="370" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<rect x="700" y="370" width="62" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 4"/>
+<text x="314" y="403" font-family="Consolas, 'Courier New', monospace" font-size="32" fill="#a16207">{</text>
+<text x="772" y="403" font-family="Consolas, 'Courier New', monospace" font-size="32" fill="#a16207">}</text>
+<g id="t0" class="tile keep" transform="translate(340,70)"><rect width="62" height="44" rx="8"/><text x="31" y="29" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="700">107</text></g>
+<g id="t1" class="tile drop" transform="translate(412,70)"><rect width="62" height="44" rx="8" class="dropcolor"/><text x="31" y="29" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="700">1</text></g>
+<g id="t2" class="tile keep" transform="translate(484,70)"><rect width="62" height="44" rx="8"/><text x="31" y="29" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="700">80</text></g>
+<g id="t3" class="tile drop" transform="translate(556,70)"><rect width="62" height="44" rx="8" class="dropcolor"/><text x="31" y="29" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="700">3</text></g>
+<g id="t4" class="tile drop" transform="translate(628,70)"><rect width="62" height="44" rx="8" class="dropcolor"/><text x="31" y="29" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="700">8</text></g>
+<g id="t5" class="tile keep" transform="translate(700,70)"><rect width="62" height="44" rx="8"/><text x="31" y="29" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="700">20</text></g>
+<g id="t6" class="tile keep" transform="translate(772,70)"><rect width="62" height="44" rx="8"/><text x="31" y="29" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="700">30</text></g>
+<g id="t7" class="tile drop" transform="translate(844,70)"><rect width="62" height="44" rx="8" class="dropcolor"/><text x="31" y="29" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="700">5</text></g>
+<g id="t8" class="tile keep" transform="translate(916,70)"><rect width="62" height="44" rx="8"/><text x="31" y="29" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="700">77</text></g>
+<g id="t9" class="tile keep" transform="translate(988,70)"><rect width="62" height="44" rx="8"/><text x="31" y="29" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="19" font-weight="700">102</text></g>
+<text x="1060" y="448" text-anchor="end" font-size="14" fill="#64748b">result: { 20, 30, 77, 80, 102, 107 }   ·   6 of 10 values</text>
+</svg>

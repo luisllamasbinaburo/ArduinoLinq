@@ -1,15 +1,69 @@
 #######################################
-# Syntax Coloring Map MyName
+# Syntax Coloring Map for ArduinoLinq (CppLinq)
 #######################################
 
 #######################################
 # Datatypes (KEYWORD1)
 #######################################
+
 ArduinoLinq	KEYWORD1
 
 #######################################
 # Methods and Functions (KEYWORD2)
 #######################################
+
+from	KEYWORD2
+from_array	KEYWORD2
+from_iterators	KEYWORD2
+from_copy	KEYWORD2
+generate	KEYWORD2
+range	KEYWORD2
+repeat	KEYWORD2
+empty	KEYWORD2
+singleton	KEYWORD2
+where	KEYWORD2
+select	KEYWORD2
+select_many	KEYWORD2
+ref	KEYWORD2
+concat	KEYWORD2
+take	KEYWORD2
+take_while	KEYWORD2
+skip	KEYWORD2
+skip_while	KEYWORD2
+orderby	KEYWORD2
+orderby_ascending	KEYWORD2
+orderby_descending	KEYWORD2
+thenby	KEYWORD2
+thenby_ascending	KEYWORD2
+thenby_descending	KEYWORD2
+reverse	KEYWORD2
+distinct	KEYWORD2
+union_with	KEYWORD2
+intersect_with	KEYWORD2
+except	KEYWORD2
+zip_with	KEYWORD2
+pairwise	KEYWORD2
+to_vector	KEYWORD2
+to_list	KEYWORD2
+to_map	KEYWORD2
+to_lookup	KEYWORD2
+to_opt	KEYWORD2
+first	KEYWORD2
+first_or_default	KEYWORD2
+last_or_default	KEYWORD2
+element_at_or_default	KEYWORD2
+any	KEYWORD2
+all	KEYWORD2
+contains	KEYWORD2
+count	KEYWORD2
+sum	KEYWORD2
+min	KEYWORD2
+max	KEYWORD2
+avg	KEYWORD2
+aggregate	KEYWORD2
+sequence_equal	KEYWORD2
+for_each	KEYWORD2
+concatenate	KEYWORD2
 
 #######################################
 # Constants (LITERAL1)
