@@ -1,0 +1,21 @@
+{
+  "name": "CppLinq",
+  "version": "1.1.0",
+  "description": "LINQ-style queries for arrays and containers (where, select, orderby, sum, max, distinct...) chained with >>. Port of cpplinq.",
+  "keywords": "linq, query, filter, sort, collections, functional, stl",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luisllamasbinaburo/ArduinoLinq.git"
+  },
+  "authors": [
+    { "name": "Luis Llamas", "url": "https://www.luisllamas.es", "maintainer": true }
+  ],
+  "license": "MS-PL",
+  "homepage": "https://github.com/luisllamasbinaburo/ArduinoLinq",
+  "frameworks": "arduino",
+  "platforms": ["espressif8266", "espressif32"],
+  "headers": "ArduinoLinq.hpp",
+  "export": {
+    "exclude": ["extras", "docs", ".github"]
+  }
+}

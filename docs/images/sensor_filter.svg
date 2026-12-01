@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="1100" height="420" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="70" y="48" font-size="15" font-weight="700" letter-spacing="1.5" fill="#2563eb">1 · RAW SAMPLES</text>
+<text x="70" y="70" font-size="14" fill="#64748b">21 readings, 3 spikes</text>
+<text x="590" y="48" font-size="15" font-weight="700" letter-spacing="1.5" fill="#7c3aed">2 · orderby_ascending() &gt;&gt; skip(5) &gt;&gt; take(11)</text>
+<text x="590" y="70" font-size="14" fill="#64748b">sorted; the 5 lowest and 5 highest are dropped</text>
+<line x1="70" y1="340" x2="540" y2="340" stroke="#cbd5e1"/>
+<rect x="72.0" y="226.8" width="18.4" height="113.2" rx="3" fill="#60a5fa"/>
+<rect x="94.4" y="225.7" width="18.4" height="114.3" rx="3" fill="#60a5fa"/>
+<rect x="116.8" y="227.5" width="18.4" height="112.5" rx="3" fill="#60a5fa"/>
+<rect x="139.1" y="110.5" width="18.4" height="229.5" rx="3" fill="#ef4444"/>
+<rect x="161.5" y="226.1" width="18.4" height="113.9" rx="3" fill="#60a5fa"/>
+<rect x="183.9" y="227.0" width="18.4" height="113.0" rx="3" fill="#60a5fa"/>
+<rect x="206.3" y="225.0" width="18.4" height="115.0" rx="3" fill="#60a5fa"/>
+<rect x="228.7" y="228.2" width="18.4" height="111.8" rx="3" fill="#60a5fa"/>
+<rect x="251.0" y="226.6" width="18.4" height="113.4" rx="3" fill="#60a5fa"/>
+<rect x="273.4" y="225.5" width="18.4" height="114.5" rx="3" fill="#60a5fa"/>
+<rect x="295.8" y="326.4" width="18.4" height="13.6" rx="3" fill="#ef4444"/>
+<rect x="318.2" y="226.4" width="18.4" height="113.6" rx="3" fill="#60a5fa"/>
+<rect x="340.6" y="227.3" width="18.4" height="112.7" rx="3" fill="#60a5fa"/>
+<rect x="363.0" y="225.9" width="18.4" height="114.1" rx="3" fill="#60a5fa"/>
+<rect x="385.3" y="224.8" width="18.4" height="115.2" rx="3" fill="#60a5fa"/>
+<rect x="407.7" y="227.7" width="18.4" height="112.3" rx="3" fill="#60a5fa"/>
+<rect x="430.1" y="117.3" width="18.4" height="222.7" rx="3" fill="#ef4444"/>
+<rect x="452.5" y="226.1" width="18.4" height="113.9" rx="3" fill="#60a5fa"/>
+<rect x="474.9" y="226.8" width="18.4" height="113.2" rx="3" fill="#60a5fa"/>
+<rect x="497.2" y="225.7" width="18.4" height="114.3" rx="3" fill="#60a5fa"/>
+<rect x="519.6" y="227.0" width="18.4" height="113.0" rx="3" fill="#60a5fa"/>
+<line x1="590" y1="340" x2="1060" y2="340" stroke="#cbd5e1"/>
+<rect x="592.0" y="326.4" width="18.4" height="13.6" rx="3" fill="#e2e8f0"/>
+<rect x="614.4" y="228.2" width="18.4" height="111.8" rx="3" fill="#e2e8f0"/>
+<rect x="636.8" y="227.7" width="18.4" height="112.3" rx="3" fill="#e2e8f0"/>
+<rect x="659.1" y="227.5" width="18.4" height="112.5" rx="3" fill="#e2e8f0"/>
+<rect x="681.5" y="227.3" width="18.4" height="112.7" rx="3" fill="#e2e8f0"/>
+<rect x="703.9" y="227.0" width="18.4" height="113.0" rx="3" fill="#a78bfa"/>
+<rect x="726.3" y="227.0" width="18.4" height="113.0" rx="3" fill="#a78bfa"/>
+<rect x="748.7" y="226.8" width="18.4" height="113.2" rx="3" fill="#a78bfa"/>
+<rect x="771.0" y="226.8" width="18.4" height="113.2" rx="3" fill="#a78bfa"/>
+<rect x="793.4" y="226.6" width="18.4" height="113.4" rx="3" fill="#a78bfa"/>
+<rect x="815.8" y="226.4" width="18.4" height="113.6" rx="3" fill="#16a34a"/>
+<rect x="838.2" y="226.1" width="18.4" height="113.9" rx="3" fill="#a78bfa"/>
+<rect x="860.6" y="226.1" width="18.4" height="113.9" rx="3" fill="#a78bfa"/>
+<rect x="883.0" y="225.9" width="18.4" height="114.1" rx="3" fill="#a78bfa"/>
+<rect x="905.3" y="225.7" width="18.4" height="114.3" rx="3" fill="#a78bfa"/>
+<rect x="927.7" y="225.7" width="18.4" height="114.3" rx="3" fill="#a78bfa"/>
+<rect x="950.1" y="225.5" width="18.4" height="114.5" rx="3" fill="#e2e8f0"/>
+<rect x="972.5" y="225.0" width="18.4" height="115.0" rx="3" fill="#e2e8f0"/>
+<rect x="994.9" y="224.8" width="18.4" height="115.2" rx="3" fill="#e2e8f0"/>
+<rect x="1017.2" y="117.3" width="18.4" height="222.7" rx="3" fill="#e2e8f0"/>
+<rect x="1039.6" y="110.5" width="18.4" height="229.5" rx="3" fill="#e2e8f0"/>
+<line x1="70" y1="220.5" x2="540" y2="220.5" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 4"/>
+<g font-size="15">
+<rect x="70" y="374" width="14" height="14" rx="3" fill="#ef4444"/><text x="92" y="386" fill="#334155">avg() of everything (dashed): 525.9</text>
+<rect x="590" y="374" width="14" height="14" rx="3" fill="#16a34a"/><text x="612" y="386" fill="#334155">median: 500</text>
+<rect x="780" y="374" width="14" height="14" rx="3" fill="#a78bfa"/><text x="802" y="386" fill="#334155">trimmed mean: 499.9</text>
+</g>
+</svg>

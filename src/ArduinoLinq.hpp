@@ -1,15 +1,17 @@
 ﻿// ----------------------------------------------------------------------------------------------
-// Copyright (c) Luis LLamas.
-// ----------------------------------------------------------------------------------------------
-// Arduino Linq is a wrapper around CppLinq Library.
-// CppLinq license notice below.
+// ArduinoLinq (published in the Arduino Library Manager as "CppLinq")
+// https://github.com/luisllamasbinaburo/ArduinoLinq
+//
+// Arduino port by Luis Llamas of cpplinq (https://github.com/mrange/cpplinq) by Marten Range.
+// Changes from upstream: namespace renamed to ArduinoLinq, unused parameters silenced,
+// builds without exceptions, and fixes in select_many, from_copy and lookup[] (see CHANGELOG.md).
 // ----------------------------------------------------------------------------------------------
 
 // ----------------------------------------------------------------------------------------------
 // Copyright (c) Mårten Rånge.
 // ----------------------------------------------------------------------------------------------
 // This source code is subject to terms and conditions of the Microsoft Public License. A
-// copy of the license can be found in the License.html file at the root of this distribution.
+// copy of the license can be found in the LICENSE file at the root of this distribution.
 // If you cannot locate the  Microsoft Public License, please send an email to
 // dlr@microsoft.com. By using this source code in any fashion, you are agreeing to be bound
 //  by the terms of the Microsoft Public License.
@@ -24,6 +26,7 @@
 #include <algorithm>
 #include <cassert>
 #include <climits>
+#include <cstdlib>
 #include <exception>
 #include <functional>
 #include <iterator>
@@ -34,7 +37,7 @@
 #include <string>
 #include <type_traits>
 #include <vector>
-#// ----------------------------------------------------------------------------
+// ----------------------------------------------------------------------------
 #ifdef _MSC_VER
 #   pragma warning (push)
 #       pragma warning (disable:4512)   // 'class' : assignment operator could not be generated
@@ -55,7 +58,16 @@
 #   define CPPLINQ_INLINEMETHOD inline
 #endif
 #ifndef CPPLINQ_NOEXCEPT
-#   define CPPLINQ_NOEXCEPT throw ()
+#   define CPPLINQ_NOEXCEPT noexcept
+#endif
+// Without exception support (the ESP8266 core default), errors such as first()
+// on an empty sequence abort the program, like an uncaught exception would.
+#ifndef CPPLINQ_THROW
+#   if defined(__cpp_exceptions) || defined(__EXCEPTIONS) || defined(_CPPUNWIND)
+#       define CPPLINQ_THROW(ex) throw ex
+#   else
+#       define CPPLINQ_THROW(ex) std::abort ()
+#   endif
 #endif
 // ----------------------------------------------------------------------------
 
@@ -547,39 +559,41 @@ namespace ArduinoLinq
             iterator_type           upcoming    ;
             iterator_type           end         ;
 
+            // The iterators always point into this->container, so copies and
+            // moves rebuild them from their offsets in the source range.
             CPPLINQ_INLINEMETHOD from_copy_range (
-                    container_type&&        container
+                    container_type&&        source
                 )
-                :   container   (std::move (container))
-                ,   current     (container.begin ())
-                ,   upcoming    (container.begin ())
-                ,   end         (container.end ())
+                :   container   (std::move (source))
+                ,   current     (this->container.begin ())
+                ,   upcoming    (this->container.begin ())
+                ,   end         (this->container.end ())
             {
             }
 
             CPPLINQ_INLINEMETHOD from_copy_range (
-                    container_type const &  container
+                    container_type const &  source
                 )
-                :   container   (container)
-                ,   current     (container.begin ())
-                ,   upcoming    (container.begin ())
-                ,   end         (container.end ())
+                :   container   (source)
+                ,   current     (this->container.begin ())
+                ,   upcoming    (this->container.begin ())
+                ,   end         (this->container.end ())
             {
             }
 
             CPPLINQ_INLINEMETHOD from_copy_range (from_copy_range const & v)
                 :   container   (v.container)
-                ,   current     (v.current)
-                ,   upcoming    (v.upcoming)
-                ,   end         (v.end)
+                ,   current     (std::next (this->container.begin (), std::distance (v.container.begin (), v.current)))
+                ,   upcoming    (std::next (this->container.begin (), std::distance (v.container.begin (), v.upcoming)))
+                ,   end         (this->container.end ())
             {
             }
 
-            CPPLINQ_INLINEMETHOD from_copy_range (from_copy_range && v) CPPLINQ_NOEXCEPT
-                :   container   (std::move (v.container))
-                ,   current     (std::move (v.current))
-                ,   upcoming    (std::move (v.upcoming))
-                ,   end         (std::move (v.end))
+            CPPLINQ_INLINEMETHOD from_copy_range (from_copy_range && v)
+                :   container   (v.container)
+                ,   current     (std::next (this->container.begin (), std::distance (v.container.begin (), v.current)))
+                ,   upcoming    (std::next (this->container.begin (), std::distance (v.container.begin (), v.upcoming)))
+                ,   end         (this->container.end ())
             {
             }
 
@@ -758,11 +772,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD empty_range (empty_range const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD empty_range (empty_range const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD empty_range (empty_range && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD empty_range (empty_range && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -775,7 +789,7 @@ namespace ArduinoLinq
             CPPLINQ_INLINEMETHOD return_type front () const
             {
                 CPPLINQ_ASSERT (false);
-                throw programming_error_exception ();
+                CPPLINQ_THROW (programming_error_exception ());
             }
 
             CPPLINQ_INLINEMETHOD bool next () CPPLINQ_NOEXCEPT
@@ -1912,11 +1926,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD ref_builder (ref_builder const & v)
+            CPPLINQ_INLINEMETHOD ref_builder (ref_builder const & /*v*/)
             {
             }
 
-            CPPLINQ_INLINEMETHOD ref_builder (ref_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD ref_builder (ref_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -2120,10 +2134,13 @@ namespace ArduinoLinq
                     return true;
                 }
 
-                if (range.next ())
+                while (range.next ())
                 {
                     inner_range = predicate (range.front ());
-                    return inner_range && inner_range->next ();
+                    if (inner_range && inner_range->next ())
+                    {
+                        return true;
+                    }
                 }
 
                 inner_range.clear ();
@@ -2467,11 +2484,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD distinct_builder (distinct_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD distinct_builder (distinct_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD distinct_builder (distinct_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD distinct_builder (distinct_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -3161,11 +3178,11 @@ namespace ArduinoLinq
                 {
                 }
 
-                CPPLINQ_INLINEMETHOD container_builder (container_builder const & v) CPPLINQ_NOEXCEPT
+                CPPLINQ_INLINEMETHOD container_builder (container_builder const & /*v*/) CPPLINQ_NOEXCEPT
                 {
                 }
 
-                CPPLINQ_INLINEMETHOD container_builder (container_builder && v) CPPLINQ_NOEXCEPT
+                CPPLINQ_INLINEMETHOD container_builder (container_builder && /*v*/) CPPLINQ_NOEXCEPT
                 {
                 }
 
@@ -3225,11 +3242,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD to_list_builder (to_list_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD to_list_builder (to_list_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD to_list_builder (to_list_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD to_list_builder (to_list_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -3534,7 +3551,7 @@ namespace ArduinoLinq
                             return l.first < r.first;
                         });
 
-                if (find == keys.end ())
+                if (find == keys.end () || key < find->first)
                 {
                     return lookup_range (std::addressof (values), 0U, 0U);
                 }
@@ -3687,7 +3704,7 @@ namespace ArduinoLinq
                     }
                 }
 
-                throw sequence_empty_exception ();
+                CPPLINQ_THROW (sequence_empty_exception ());
             }
 
         };
@@ -3702,11 +3719,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD first_builder (first_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD first_builder (first_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD first_builder (first_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD first_builder (first_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -3718,7 +3735,7 @@ namespace ArduinoLinq
                     return range.front ();
                 }
 
-                throw sequence_empty_exception ();
+                CPPLINQ_THROW (sequence_empty_exception ());
             }
 
         };
@@ -3773,11 +3790,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD first_or_default_builder (first_or_default_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD first_or_default_builder (first_or_default_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD first_or_default_builder (first_or_default_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD first_or_default_builder (first_or_default_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -3844,11 +3861,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD last_or_default_builder (last_or_default_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD last_or_default_builder (last_or_default_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD last_or_default_builder (last_or_default_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD last_or_default_builder (last_or_default_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -3917,11 +3934,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD count_builder (count_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD count_builder (count_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD count_builder (count_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD count_builder (count_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -3987,11 +4004,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD sum_builder (sum_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD sum_builder (sum_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD sum_builder (sum_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD sum_builder (sum_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -4061,11 +4078,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD max_builder (max_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD max_builder (max_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD max_builder (max_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD max_builder (max_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -4142,11 +4159,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD min_builder (min_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD min_builder (min_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD min_builder (min_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD min_builder (min_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -4226,11 +4243,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD avg_builder (avg_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD avg_builder (avg_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD avg_builder (avg_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD avg_builder (avg_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -4576,11 +4593,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD any_builder (any_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD any_builder (any_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD any_builder (any_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD any_builder (any_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
@@ -4860,11 +4877,11 @@ namespace ArduinoLinq
             {
             }
 
-            CPPLINQ_INLINEMETHOD pairwise_builder (pairwise_builder const & v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD pairwise_builder (pairwise_builder const & /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
-            CPPLINQ_INLINEMETHOD pairwise_builder (pairwise_builder && v) CPPLINQ_NOEXCEPT
+            CPPLINQ_INLINEMETHOD pairwise_builder (pairwise_builder && /*v*/) CPPLINQ_NOEXCEPT
             {
             }
 
